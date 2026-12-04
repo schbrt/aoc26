@@ -22,13 +22,15 @@ class Day3:
                     squares += self.check_squares(i, j)
         return squares
 
-    def check_squares(self, x, y)  -> int:
+    def check_squares(self, row, col)  -> int:
         squares = 0
-        for d in range(1, min(self.gridx - x, self.gridy - y)):
-            if self.grid[x+d][y] == '#' and self.grid[x][y+d] == '#' and self.grid[x+d][y+d] == '#':
+        for d in range(1, min(self.gridx - row, self.gridy - col)):
+            if self.grid[row+d][col] == '#' and self.grid[row][col+d] == '#' and self.grid[row+d][col+d] == '#':
                 squares += 1
         return squares
 
+    # In the rotated case
+    # (1, 0), (4, 1), (0, 3), (3, 4)
 if __name__ == '__main__':
     day3 = Day3()
     count = day3.search()
