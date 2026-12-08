@@ -1,6 +1,6 @@
-from importlib.simple import TraversableReader
-from typing import assert_never
 from dataclasses import dataclass
+from typing import assert_never
+
 
 @dataclass(frozen=True)
 class Point:
